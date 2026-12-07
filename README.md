@@ -62,6 +62,10 @@ This is not a full registry cleaner: Windows may retain related information, suc
 
 **Portable** keeps settings and logs in `Data` beside `DeviceCleanup.exe`. The self-extracting download defaults to a `DeviceCleanup-Portable` folder next to the downloaded archive; you can choose another location. It includes a folder icon and preserves existing `Data` when extracting an update. Move the entire folder to keep your preferences and logs. Some ZIP tools discard folder-icon attributes; use the portable EXE for automatic icon setup.
 
+The published v0.4.2 Portable EXE has a known issue with custom extraction paths
+containing spaces. Use its default destination and move the whole folder, or use
+the ZIP. The fix is undergoing Windows validation for the next release.
+
 Both distributions contain a self-contained application. Portable extraction does not register the app or create shortcuts. The application itself still needs administrator rights.
 
 Setup supports silent installation and uninstallation:

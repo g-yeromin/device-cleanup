@@ -198,6 +198,7 @@ try {
     }
     New-Item (Split-Path $reportFile -Parent) -ItemType Directory -Force | Out-Null
     $report | ConvertTo-Json -Depth 5 | Set-Content $reportFile -Encoding utf8
+    Write-Host "Installation report: passed=$($report.Passed); checks=$($results.Count); OS=$($report.WindowsCaption); build=$($report.WindowsVersion)"
     $registry.Dispose()
     Pop-Location
 }

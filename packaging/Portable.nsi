@@ -1,7 +1,6 @@
 Unicode true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
-!include "FileFunc.nsh"
 
 !ifndef APP_VERSION
   !error "Pass APP_VERSION."
@@ -18,6 +17,7 @@ Unicode true
 
 Name "Device Cleanup Portable ${APP_VERSION}"
 OutFile "${OUTPUT_FILE}"
+InstallDir "$EXEDIR\DeviceCleanup-Portable"
 RequestExecutionLevel user
 ManifestSupportedOS all
 SetCompressor /SOLID lzma
@@ -93,13 +93,8 @@ LangString OpenFolderText ${LANG_GERMAN} "Entpackten Ordner öffnen"
 LangString OpenFolderText ${LANG_SPANISH} "Abrir la carpeta extraída"
 
 Function .onInit
-  StrCpy $INSTDIR "$EXEDIR\DeviceCleanup-Portable"
-  ${GetParameters} $0
-  ClearErrors
-  ${GetOptions} $0 "/D=" $1
-  ${IfNot} ${Errors}
-    StrCpy $INSTDIR $1
-  ${EndIf}
+  ; NSIS parses the final /D= argument, including spaces, before .onInit.
+  ; Keep that value instead of reparsing it with GetOptions.
   ${IfNot} ${Silent}
     !insertmacro MUI_LANGDLL_DISPLAY
   ${EndIf}
