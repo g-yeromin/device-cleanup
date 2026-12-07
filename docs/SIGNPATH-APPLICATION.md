@@ -90,6 +90,32 @@ The earlier successful released-build run above predates the license/metadata
 preparation; its binaries must not be presented as already signed or as containing
 the newer license files.
 
+### Verified review candidate
+
+Prepared and checked on 2026-12-07:
+
+| Evidence | Value |
+| --- | --- |
+| Successful Windows run | https://github.com/g-yeromin/device-cleanup/actions/runs/47833447551 |
+| Source commit | `17f3e3f7163dd8395d64c5c420f25152bce9442e` |
+| GitHub Actions artifact | `DeviceCleanup-v0.4.2-win-x64` |
+| Artifact ID | `16066730247` |
+| Artifact SHA-256, reported by GitHub | `f0e6df1ccdc5631c080a60f8bd478ea2a125951e0ac551818c604c6783217b5b` |
+| Retention expiry reported at preparation time | `2027-03-07T13:42:17Z` |
+
+The run passed all 49 scenarios and built both distributions on Windows. The
+package-verification step checked the four project PE product names/versions,
+MIT licenses in the Portable and source archives, runtime notices, internal
+Portable checksums, folder-icon attributes and release checksums. Setup and the
+Portable extractor compiled with warnings treated as errors and include the
+license/notice payloads. Release upload was skipped, as requested for this
+unsigned candidate. These checks do not claim native device-removal testing.
+
+If the artifact expires, rebuild the recorded commit with `source_ref` set to the
+full SHA above and `upload_to_release=false`, then record the new run/artifact ID.
+Documentation-only commits after that source revision do not change which source
+commit produced this candidate.
+
 After onboarding, configure SignPath's GitHub origin verification, artifact and
 metadata restrictions, and manual production approval. Account/project IDs,
 artifact-configuration slugs, signing-policy slugs and credentials are assigned
