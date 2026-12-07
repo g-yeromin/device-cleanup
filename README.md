@@ -62,9 +62,10 @@ This is not a full registry cleaner: Windows may retain related information, suc
 
 **Portable** keeps settings and logs in `Data` beside `DeviceCleanup.exe`. The self-extracting download defaults to a `DeviceCleanup-Portable` folder next to the downloaded archive; you can choose another location. It includes a folder icon and preserves existing `Data` when extracting an update. Move the entire folder to keep your preferences and logs. Some ZIP tools discard folder-icon attributes; use the portable EXE for automatic icon setup.
 
-The published v0.4.2 Portable EXE has a known issue with custom extraction paths
-containing spaces. Use its default destination and move the whole folder, or use
-the ZIP. The fix is undergoing Windows validation for the next release.
+The published v0.4.2 Portable EXE can truncate a custom extraction path containing
+spaces when it is supplied through the command-line `/D=` option. Use its default
+destination and move the whole folder, or use the ZIP. The fix passed automated
+Windows extraction tests and is available in the review build for the next release.
 
 Both distributions contain a self-contained application. Portable extraction does not register the app or create shortcuts. The application itself still needs administrator rights.
 
@@ -106,6 +107,10 @@ on a disposable Windows runner and performs a read-only native device scan.
 Reports record the runner's actual Windows edition/build. See the
 [Windows validation checklist](docs/WINDOWS-VALIDATION.md) for automated coverage
 and remaining interactive Windows 11 checks.
+
+The [2026-12-07 Windows runner report](docs/validation/2026-12-07-windows-runner.md)
+records 49 core scenarios, 76 installer/Portable checks and six read-only native
+scan checks passing on Windows Server 2025.
 
 Native Windows 11 installation, extraction, upgrades, shortcuts, folder icons, silent mode, uninstallation, themes/DPI and actual device removal still need end-to-end testing. These automated scenarios do not replace testing SetupAPI and PnPUtil on Windows.
 

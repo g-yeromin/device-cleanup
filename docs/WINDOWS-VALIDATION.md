@@ -29,6 +29,9 @@ UI/DPI, live language/theme persistence and actual device removal still require
 the manual checks below. A same-version reinstall check is not a test of every
 older-version upgrade path.
 
+Completed automated results and a review-build link are recorded in the
+[2026-12-07 Windows runner report](validation/2026-12-07-windows-runner.md).
+
 ## Setup
 
 - Install to the default directory and confirm the application executable and
