@@ -2,8 +2,9 @@
 
 ## Current status
 
-**SignPath application preparation is in progress. No application approval,
-SignPath account configuration or production certificate is claimed.**
+**The maintainer reported submitting the SignPath Foundation application on
+2026-12-07. It is awaiting review. No application approval, completed SignPath
+configuration or production certificate is claimed.**
 
 The published v0.4.2 downloads are unsigned. The presence of this policy, an MIT
 license, checksums or a successful CI build does not make a file digitally signed.

@@ -22,8 +22,9 @@ The downloads are unsigned. Windows may show an unknown-publisher prompt. Admini
 
 [Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [MIT license](LICENSE)
 
-We are preparing an application to SignPath Foundation. No acceptance or signing
-service is active yet; the current release remains unsigned.
+The maintainer submitted an application to SignPath Foundation on 2026-12-07.
+It is awaiting review. No acceptance or active signing service is claimed;
+the current release remains unsigned.
 
 ## How to use it
 

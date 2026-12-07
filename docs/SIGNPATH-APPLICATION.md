@@ -1,10 +1,11 @@
-# SignPath Foundation application preparation
+# SignPath Foundation application and onboarding
 
 Application page: <https://signpath.org/apply>
 
-This is a preparation packet, not a submitted application or an acceptance notice.
-Adapt the answers below to the current form. Enter contact/account information
-directly in SignPath's form; do not commit private contact details or credentials.
+The maintainer reported submitting the application on **2026-12-07**. The project
+is awaiting SignPath Foundation's review; no acceptance or active signing is claimed.
+The prepared answers and build evidence below are retained for review and onboarding.
+Keep application references, contact/account information and credentials private.
 
 ## Project information
 
@@ -121,7 +122,7 @@ metadata restrictions, and manual production approval. Account/project IDs,
 artifact-configuration slugs, signing-policy slugs and credentials are assigned
 during onboarding and are deliberately not invented in this repository.
 
-## Maintainer actions before submission
+## Submission preparation checklist (reference)
 
 - Confirm the contact name/email in the live application form and ownership of the repository.
 - Confirm MFA is enabled for GitHub and for the SignPath account when created.
@@ -130,6 +131,30 @@ during onboarding and are deliberately not invented in this repository.
 - Confirm that the proposed single-maintainer author/reviewer/approver roles are accurate.
 - Review the privacy and code signing policies and the build evidence.
 - Submit the application and retain the response/reference privately.
+
+## Next steps after submission
+
+1. Monitor the contact email used in the form, including its spam folder, for
+   confirmation, questions or a decision. No response deadline is assumed.
+2. If SignPath requests more evidence, supply the public source/license/policy
+   links and the verified build run above. Rebuild if its artifact has expired.
+   Describe the project's current adoption honestly.
+3. If accepted, complete SignPath account/MFA setup and confirm the author,
+   reviewer and production-approver roles. Review any requested GitHub App access
+   and limit repository selection to this project where supported.
+4. Configure the assigned project, artifact configuration, certificate and
+   signing policies with GitHub build-origin verification and manual approval.
+   Configure CI credentials through protected service/repository settings rather
+   than source files. These steps require the actual onboarding details.
+5. Integrate and verify the signing order in the [code signing policy](../CODE_SIGNING.md),
+   including the application payloads and NSIS uninstaller before final packaging.
+6. Publish a new version after signature/timestamp and final-checksum verification.
+   The existing unsigned v0.4.2 release and its file hashes stay intact.
+
+While review is pending, follow the [Windows 11 validation checklist](WINDOWS-VALIDATION.md).
+If the application is declined or deferred, retain the unsigned releases and
+review the stated reason before choosing another signing route. Do not display
+SignPath acceptance or active-service attribution without approval.
 
 ## Reputation and review limits
 
