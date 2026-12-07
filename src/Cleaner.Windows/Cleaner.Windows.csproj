@@ -19,5 +19,8 @@
   <ItemGroup>
     <ProjectReference Include="../Cleaner.Core/Cleaner.Core.csproj" />
     <EmbeddedResource Include="Assets/App.ico" LogicalName="DeviceCleanup.App.ico" />
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Cleaner.Windows.Tests</_Parameter1>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

@@ -97,6 +97,12 @@ dotnet run --project tests/Cleaner.Tests -c Release
 
 49 automated scenarios cover device eligibility, removal plans, state changes, logging, localization and portable/installed storage. Release packages are built on Windows through GitHub Actions. Earlier Linux builds also had payload and icon verification. The workflow can build an existing version tag and upload files to its draft release.
 
+The workflow also exercises installation/uninstallation and Portable extraction
+on a disposable Windows runner and performs a read-only native device scan.
+Reports record the runner's actual Windows edition/build. See the
+[Windows validation checklist](docs/WINDOWS-VALIDATION.md) for automated coverage
+and remaining interactive Windows 11 checks.
+
 Native Windows 11 installation, extraction, upgrades, shortcuts, folder icons, silent mode, uninstallation, themes/DPI and actual device removal still need end-to-end testing. These automated scenarios do not replace testing SetupAPI and PnPUtil on Windows.
 
 ## License

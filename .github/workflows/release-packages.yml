@@ -98,6 +98,22 @@ jobs:
             artifacts/release/DeviceCleanup-*-SHA256SUMS.txt
           if-no-files-found: error
 
+      - name: Exercise install, reinstall, uninstall and Portable extraction
+        run: ./packaging/Test-Install.ps1
+
+      - name: Check native device enumeration without removal
+        run: |
+          dotnet run --project tests/Cleaner.Windows.Tests -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'Read-only Windows integration checks failed.' }
+
+      - name: Save installation validation report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-install-validation-${{ github.run_id }}
+          path: artifacts/validation/windows-install.json
+          if-no-files-found: warn
+
       - name: Upload packages to draft release
         if: ${{ inputs.upload_to_release }}
         env:

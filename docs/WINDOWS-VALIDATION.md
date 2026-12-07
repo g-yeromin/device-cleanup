@@ -5,6 +5,30 @@ and package/metadata validation. Run it on Windows 11 using the exact candidate
 or release being evaluated. Record its version, distribution, Windows build,
 display scaling and file SHA-256 with the results.
 
+## Automated Windows runner coverage
+
+The release workflow also runs `packaging/Test-Install.ps1` on a disposable,
+elevated GitHub-hosted Windows runner. It checks default/custom silent installation,
+desktop and Start menu shortcut targets/icons, 64-bit Installed apps registration,
+reinstallation, silent uninstall and retention of preferences/logs and unrelated
+files. Portable checks cover extraction beside the downloaded file from another
+working directory, paths with spaces, repeated/custom extraction, moving the
+folder, helper attributes and ZIP payloads.
+
+The script refuses to run on a normal local machine or over existing Device Cleanup
+state. It does not launch the application or remove device records. Its JSON report
+records the actual Windows edition/build and is retained as a workflow artifact.
+GitHub runners may use Windows Server; these results cover the recorded runner OS.
+
+`tests/Cleaner.Windows.Tests` exercises the real SetupAPI enumeration backend in
+read-only mode and checks that connected records are excluded. It logs counts,
+not device identifiers, and never invokes the removal method.
+
+Interactive Windows 11 installation/UAC, visible folder icons, launching shortcuts,
+UI/DPI, live language/theme persistence and actual device removal still require
+the manual checks below. A same-version reinstall check is not a test of every
+older-version upgrade path.
+
 ## Setup
 
 - Install to the default directory and confirm the application executable and
