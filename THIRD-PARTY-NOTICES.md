@@ -18,8 +18,11 @@ Actions; tool/action licenses remain with their upstream projects.
 
 New packages include `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`. The latter
 contains this component overview followed by the license/notice files from the
-exact .NET host, runtime and Windows Desktop runtime packs resolved for that
-build. The build fails if those packs' license files cannot be located.
+exact .NET runtime and Windows Desktop runtime packs resolved for that build.
+The app host shares the .NET runtime licensing; its pack's notice files are also
+included when it is resolved separately from NuGet. Native SDK installations can
+supply apphost directly. The build fails if the resolved runtime packs' license
+files cannot be located.
 
 The existing v0.4.2 release predates this packaging change and has not been
 replaced. Do not treat its old archives as containing these newly added files.

@@ -52,7 +52,14 @@ try {
     $noticeParts.Add((Get-Content 'THIRD-PARTY-NOTICES.md' -Raw).Trim())
     foreach ($packName in @("Microsoft.NETCore.App.Host.$Runtime", "Microsoft.NETCore.App.Runtime.$Runtime", "Microsoft.WindowsDesktop.App.Runtime.$Runtime")) {
         $dependency = $downloads | Where-Object { $_.name -eq $packName } | Select-Object -First 1
-        if (-not $dependency) { throw "Resolved runtime pack is missing: $packName" }
+        if (-not $dependency) {
+            if ($packName -eq "Microsoft.NETCore.App.Host.$Runtime") {
+                # Native SDK installs can provide apphost without a NuGet download.
+                $noticeParts.Add("$packName is supplied by the selected .NET SDK. The .NET runtime license and notices below also cover the app host from dotnet/runtime.")
+                continue
+            }
+            throw "Resolved runtime pack is missing: $packName"
+        }
         $versions = $dependency.version.Trim('[', ']').Split(',') | ForEach-Object { $_.Trim() }
         if ($versions.Count -ne 2 -or $versions[0] -ne $versions[1]) { throw "Runtime pack version is not exact: $packName" }
         $relative = Join-Path ($packName.ToLowerInvariant()) $versions[0]
