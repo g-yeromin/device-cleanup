@@ -120,16 +120,16 @@ Section "Extract Portable"
   SetOutPath "$INSTDIR"
   SetOverwrite on
   ClearErrors
-  File "${PORTABLE_DIR}/DeviceCleanup.exe"
-  File "${PORTABLE_DIR}/README.txt"
-  File "${PORTABLE_DIR}/SHA256.txt"
+  File "${PORTABLE_DIR}\DeviceCleanup.exe"
+  File "${PORTABLE_DIR}\README.txt"
+  File "${PORTABLE_DIR}\SHA256.txt"
   ; Existing helper files may carry attributes from the previous extraction.
   IfFileExists "$INSTDIR\desktop.ini" 0 +2
     SetFileAttributes "$INSTDIR\desktop.ini" NORMAL
   IfFileExists "$INSTDIR\DeviceCleanup.ico" 0 +2
     SetFileAttributes "$INSTDIR\DeviceCleanup.ico" NORMAL
-  File "${PORTABLE_DIR}/desktop.ini"
-  File "${PORTABLE_DIR}/DeviceCleanup.ico"
+  File "${PORTABLE_DIR}\desktop.ini"
+  File "${PORTABLE_DIR}\DeviceCleanup.ico"
   CreateDirectory "$INSTDIR\Data"
   IfErrors extraction_failed
   SetFileAttributes "$INSTDIR\desktop.ini" HIDDEN|SYSTEM

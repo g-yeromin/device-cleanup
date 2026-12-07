@@ -8,15 +8,15 @@ Connected devices and manually disabled devices are excluded from removal. Nothi
 
 ## Download
 
-**Windows 11 · x64 · Version 0.4.1 · No separate .NET installation required**
+**Windows 11 · x64 · Version 0.4.2 · No separate .NET installation required**
 
 | Version | Download | What it does |
 | --- | --- | --- |
-| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.1/DeviceCleanup-Setup-0.4.1-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
-| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.1/DeviceCleanup-Portable-0.4.1-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
-| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.1/DeviceCleanup-Portable-0.4.1-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
+| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Setup-0.4.2-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
+| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Portable-0.4.2-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
+| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Portable-0.4.2-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
 
-[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.1/DeviceCleanup-0.4.1-SHA256SUMS.txt)
+[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-0.4.2-SHA256SUMS.txt)
 
 The downloads are unsigned. Windows may show an unknown-publisher prompt. Administrator rights are required to run the device-cleanup application; portable extraction itself does not require them.
 
@@ -61,7 +61,7 @@ Both distributions contain a self-contained application. Portable extraction doe
 Setup supports silent installation and uninstallation:
 
 ```bat
-DeviceCleanup-Setup-0.4.1-win-x64.exe /S
+DeviceCleanup-Setup-0.4.2-win-x64.exe /S
 "%ProgramFiles%\DeviceCleanup\Uninstall.exe" /S
 ```
 
@@ -89,6 +89,6 @@ dotnet run --project tests/Cleaner.Tests -c Release
 
 ## Validation status
 
-49 automated scenarios cover device eligibility, removal plans, state changes, logging, localization and portable/installed storage. Windows app builds and both NSIS packages have been cross-compiled in Linux, with payload and icon verification.
+49 automated scenarios cover device eligibility, removal plans, state changes, logging, localization and portable/installed storage. Release packages are built on Windows through GitHub Actions. Earlier Linux builds also had payload and icon verification. The workflow can build an existing version tag and upload files to its draft release.
 
 Native Windows 11 installation, extraction, upgrades, shortcuts, folder icons, silent mode, uninstallation, themes/DPI and actual device removal still need end-to-end testing. These automated scenarios do not replace testing SetupAPI and PnPUtil on Windows.

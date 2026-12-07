@@ -73,12 +73,12 @@ try {
         $output = Join-Path $release "DeviceCleanup-Setup-$version-$Runtime.exe"
         $sizeKB = [int][Math]::Ceiling((Get-Item $appFile).Length / 1024.0)
         $prefix = if ($env:OS -eq 'Windows_NT') { '/' } else { '-' }
-        $arguments = @("${prefix}V3", "${prefix}WX", "${prefix}DAPP_VERSION=$version", "${prefix}DAPP_FILE=$appFile",
+        $arguments = @("${prefix}V3", "${prefix}WX", "${prefix}INPUTCHARSET", 'UTF8', "${prefix}DAPP_VERSION=$version", "${prefix}DAPP_FILE=$appFile",
             "${prefix}DOUTPUT_FILE=$output", "${prefix}DAPP_ICON=$icon", "${prefix}DAPP_SIZE_KB=$sizeKB", 'packaging/DeviceCleanup.nsi')
         & $Makensis @arguments
         if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
         $portableOutput = Join-Path $release "DeviceCleanup-Portable-$version-$Runtime.exe"
-        $arguments = @("${prefix}V3", "${prefix}WX", "${prefix}DAPP_VERSION=$version",
+        $arguments = @("${prefix}V3", "${prefix}WX", "${prefix}INPUTCHARSET", 'UTF8', "${prefix}DAPP_VERSION=$version",
             "${prefix}DPORTABLE_DIR=$stage", "${prefix}DAPP_ICON=$icon", "${prefix}DOUTPUT_FILE=$portableOutput", 'packaging/Portable.nsi')
         & $Makensis @arguments
         if ($LASTEXITCODE -ne 0) { throw 'Portable self-extractor compilation failed.' }
