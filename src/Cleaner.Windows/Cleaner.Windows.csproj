@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>DeviceCleanup</AssemblyName>
+    <PortableBuild Condition="'$(PortableBuild)' == ''">false</PortableBuild>
+    <DefineConstants Condition="'$(PortableBuild)' == 'true'">$(DefineConstants);PORTABLE</DefineConstants>
+    <ApplicationIcon Condition="Exists('Assets/App.ico')">Assets/App.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>0.4.1</Version>
+    <Company>UnpluggedDeviceCleaner</Company>
+    <Product>Device Cleanup</Product>
+    <Product Condition="'$(PortableBuild)' == 'true'">Device Cleanup Portable</Product>
+    <Description>Remove old, disconnected devices from Windows 11 Device Manager. Driver packages are kept.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Cleaner.Core/Cleaner.Core.csproj" />
+    <EmbeddedResource Include="Assets/App.ico" LogicalName="DeviceCleanup.App.ico" />
+  </ItemGroup>
+</Project>
