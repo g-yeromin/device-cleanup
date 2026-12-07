@@ -209,6 +209,7 @@ await Check("Failed post-removal verification stops before touching the next dev
 
 await UsbCleanupScenarios.Run(Check, usb);
 await LocalizationScenarios.Run(Check, usb);
+await UpdateScenarios.Run(Check);
 await Check("Portable settings and logs resolve under the executable directory, not the user profile", () =>
 {
     string app = Path.Combine(Path.GetTempPath(), "Device Cleanup Portable");

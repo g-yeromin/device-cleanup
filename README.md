@@ -8,23 +8,22 @@ Connected devices and manually disabled devices are excluded from removal. Nothi
 
 ## Download
 
-**Windows 11 · x64 · Version 0.4.2 · No separate .NET installation required**
+**Windows 11 · x64 · Version 0.5.0 · No separate .NET installation required**
 
 | Version | Download | What it does |
 | --- | --- | --- |
-| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Setup-0.4.2-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
-| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Portable-0.4.2-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
-| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-Portable-0.4.2-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
+| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Setup-0.5.0-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
+| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Portable-0.5.0-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
+| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Portable-0.5.0-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
 
-[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.4.2/DeviceCleanup-0.4.2-SHA256SUMS.txt)
+[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-0.5.0-SHA256SUMS.txt)
 
 The downloads are unsigned. Windows may show an unknown-publisher prompt. Administrator rights are required to run the device-cleanup application; portable extraction itself does not require them.
 
 [Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [MIT license](LICENSE)
 
-The maintainer submitted an application to SignPath Foundation on 2026-12-07.
-It is awaiting review. No acceptance or active signing service is claimed;
-the current release remains unsigned.
+Device Cleanup is free and MIT-licensed. There is no activation, paid subscription
+or account requirement. Releases remain unsigned; no signing service is active.
 
 ## How to use it
 
@@ -37,6 +36,15 @@ the current release remains unsigned.
 By default, only confirmed disconnected **USB** entries can be selected. To review old **SATA, PCI or other/unknown interfaces**, enable **Allow other interfaces (manual selection)**. Those entries still require your explicit selection and the same state checks.
 
 Two entries with the same name can represent different device instances. For example, a headset used in several USB ports may leave several old entries; its currently connected instance is excluded.
+
+## Check for updates
+
+Click **Check for updates** in the top bar. The app contacts the public GitHub API
+only after this action, compares stable release versions, and reports whether a
+newer release is available. If you choose **Open release page**, your browser opens
+the project’s official GitHub releases page, where you can choose Setup or Portable.
+Downloads and installation are manual. There are no startup checks, background
+checks, automatic installers or account requirements. See the [privacy policy](PRIVACY.md).
 
 ## Features
 
@@ -62,17 +70,15 @@ This is not a full registry cleaner: Windows may retain related information, suc
 
 **Portable** keeps settings and logs in `Data` beside `DeviceCleanup.exe`. The self-extracting download defaults to a `DeviceCleanup-Portable` folder next to the downloaded archive; you can choose another location. It includes a folder icon and preserves existing `Data` when extracting an update. Move the entire folder to keep your preferences and logs. Some ZIP tools discard folder-icon attributes; use the portable EXE for automatic icon setup.
 
-The published v0.4.2 Portable EXE can truncate a custom extraction path containing
-spaces when it is supplied through the command-line `/D=` option. Use its default
-destination and move the whole folder, or use the ZIP. The fix passed automated
-Windows extraction tests and is available in the review build for the next release.
+Version 0.5.0 fixes Portable command-line extraction destinations containing spaces.
+The default destination remains beside the downloaded archive.
 
 Both distributions contain a self-contained application. Portable extraction does not register the app or create shortcuts. The application itself still needs administrator rights.
 
 Setup supports silent installation and uninstallation:
 
 ```bat
-DeviceCleanup-Setup-0.4.2-win-x64.exe /S
+DeviceCleanup-Setup-0.5.0-win-x64.exe /S
 "%ProgramFiles%\DeviceCleanup\Uninstall.exe" /S
 ```
 
@@ -100,7 +106,7 @@ dotnet run --project tests/Cleaner.Tests -c Release
 
 ## Validation status
 
-49 automated scenarios cover device eligibility, removal plans, state changes, logging, localization and portable/installed storage. Release packages are built on Windows through GitHub Actions. Earlier Linux builds also had payload and icon verification. The workflow can build an existing version tag and upload files to its draft release.
+59 automated scenarios cover device eligibility, removal plans, state changes, logging, localization, portable/installed storage and update-check behavior. Release packages are built on Windows through GitHub Actions. Earlier Linux builds also had payload and icon verification. The workflow can build an existing version tag and upload files to its draft release.
 
 The workflow also exercises installation/uninstallation and Portable extraction
 on a disposable Windows runner and performs a read-only native device scan.
@@ -124,5 +130,5 @@ runtime components and packaging tools.
 
 See the [code signing policy](CODE_SIGNING.md) for team roles, build provenance,
 manual approval requirements, current unsigned status and planned SignPath
-attribution. [Application preparation](docs/SIGNPATH-APPLICATION.md) records the
-public project information and remaining account/onboarding steps.
+attribution. [Archived application materials](docs/SIGNPATH-APPLICATION.md) retain
+the earlier SignPath preparation packet as a reference.

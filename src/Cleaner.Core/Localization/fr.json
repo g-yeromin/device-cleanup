@@ -100,5 +100,19 @@
   "UsbLocation": "Le chemin d’emplacement Windows confirme USB",
   "UsbParent": "Via l’enregistrement USB parent {0} ({1})",
   "UsbUnknown": "L’origine USB n’est pas confirmée. Les enregistrements d’autres interfaces ou d’interfaces inconnues sont ignorés.",
-  "UsbUnchecked": "L’origine USB n’a pas été vérifiée."
+  "UsbUnchecked": "L’origine USB n’a pas été vérifiée.",
+  "CheckUpdates": "Vérifier les mises à jour",
+  "CheckingUpdates": "Vérification…",
+  "UpdatesTitle": "Mises à jour",
+  "UpdateAvailableTitle": "Mise à jour disponible",
+  "UpdateAvailableMessage": "Une nouvelle version de Device Cleanup est disponible.\n\nVersion installée : {0}\nDernière version stable : {1}\n\nOuvrez GitHub pour choisir Setup ou Portable. Le téléchargement et l’installation sont manuels.",
+  "OpenRelease": "Ouvrir la page de version",
+  "Later": "Plus tard",
+  "NoNewerVersion": "Aucune version stable plus récente n’est disponible.\n\nVersion installée : {0}\nDernière version stable : {1}",
+  "NoStableRelease": "Aucune version stable publiée n’a été trouvée sur GitHub.",
+  "UpdateCheckFailed": "Impossible de vérifier les mises à jour. Vérifiez votre connexion Internet et réessayez.",
+  "UpdateTimedOut": "Le délai de vérification des mises à jour est dépassé. Réessayez plus tard.",
+  "UpdateRateLimited": "GitHub n’a pas pu accepter cette demande de vérification. Réessayez plus tard.",
+  "UpdateInvalidResponse": "GitHub a renvoyé des informations de version qui n’ont pas pu être vérifiées.",
+  "UpdateBrowserFailed": "Impossible d’ouvrir la page de version. Ouvrez github.com/g-yeromin/device-cleanup/releases/latest dans votre navigateur."
 }

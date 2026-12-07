@@ -32,6 +32,7 @@ internal sealed partial class MainForm
         _clear.Text = L.T("ClearSelection");
         _export.Text = L.T("ExportCsv");
         _logs.Text = L.T("LogsFolder");
+        _updates.Text = L.T(_checkingUpdates ? "CheckingUpdates" : "CheckUpdates");
         _search.PlaceholderText = L.T("Search");
         _showSkipped.Text = L.T("ShowSkipped");
         _includeOther.Text = L.T("IncludeOther");

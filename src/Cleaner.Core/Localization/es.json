@@ -100,5 +100,19 @@
   "UsbLocation": "La ruta de ubicación de Windows confirma USB",
   "UsbParent": "A través del registro USB principal {0} ({1})",
   "UsbUnknown": "El origen USB no está confirmado. Se omiten los registros de otras interfaces o de interfaces desconocidas.",
-  "UsbUnchecked": "No se ha comprobado el origen USB."
+  "UsbUnchecked": "No se ha comprobado el origen USB.",
+  "CheckUpdates": "Buscar actualizaciones",
+  "CheckingUpdates": "Buscando…",
+  "UpdatesTitle": "Actualizaciones",
+  "UpdateAvailableTitle": "Actualización disponible",
+  "UpdateAvailableMessage": "Hay una versión más reciente de Device Cleanup.\n\nVersión instalada: {0}\nÚltima versión estable: {1}\n\nAbra GitHub para elegir Setup o Portable. La descarga y la instalación son manuales.",
+  "OpenRelease": "Abrir página de la versión",
+  "Later": "Más tarde",
+  "NoNewerVersion": "No hay una versión estable más reciente.\n\nVersión instalada: {0}\nÚltima versión estable: {1}",
+  "NoStableRelease": "No se encontró ninguna versión estable publicada en GitHub.",
+  "UpdateCheckFailed": "No se pudieron buscar actualizaciones. Compruebe su conexión a Internet e inténtelo de nuevo.",
+  "UpdateTimedOut": "Se agotó el tiempo de búsqueda de actualizaciones. Inténtelo más tarde.",
+  "UpdateRateLimited": "GitHub no pudo aceptar esta consulta de actualizaciones. Inténtelo más tarde.",
+  "UpdateInvalidResponse": "GitHub devolvió información de versión que no se pudo verificar.",
+  "UpdateBrowserFailed": "No se pudo abrir la página de la versión. Abra github.com/g-yeromin/device-cleanup/releases/latest en su navegador."
 }

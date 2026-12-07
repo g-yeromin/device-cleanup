@@ -100,5 +100,19 @@
   "UsbLocation": "Der Windows-Ortspfad bestätigt USB",
   "UsbParent": "Über den übergeordneten USB-Eintrag {0} ({1})",
   "UsbUnknown": "Die USB-Herkunft ist unbestätigt. Einträge anderer oder unbekannter Schnittstellen werden übersprungen.",
-  "UsbUnchecked": "Die USB-Herkunft wurde nicht geprüft."
+  "UsbUnchecked": "Die USB-Herkunft wurde nicht geprüft.",
+  "CheckUpdates": "Nach Updates suchen",
+  "CheckingUpdates": "Suche läuft…",
+  "UpdatesTitle": "Updates",
+  "UpdateAvailableTitle": "Update verfügbar",
+  "UpdateAvailableMessage": "Eine neuere Version von Device Cleanup ist verfügbar.\n\nInstalliert: {0}\nNeueste stabile Version: {1}\n\nÖffnen Sie GitHub, um Setup oder Portable auszuwählen. Download und Installation erfolgen manuell.",
+  "OpenRelease": "Release-Seite öffnen",
+  "Later": "Später",
+  "NoNewerVersion": "Es ist keine neuere stabile Version verfügbar.\n\nInstalliert: {0}\nNeueste stabile Version: {1}",
+  "NoStableRelease": "Auf GitHub wurde keine veröffentlichte stabile Version gefunden.",
+  "UpdateCheckFailed": "Die Updatesuche ist fehlgeschlagen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+  "UpdateTimedOut": "Die Zeit für die Updatesuche ist abgelaufen. Versuchen Sie es später erneut.",
+  "UpdateRateLimited": "GitHub konnte diese Updateanfrage nicht annehmen. Versuchen Sie es später erneut.",
+  "UpdateInvalidResponse": "GitHub hat Versionsinformationen zurückgegeben, die nicht überprüft werden konnten.",
+  "UpdateBrowserFailed": "Die Release-Seite konnte nicht geöffnet werden. Öffnen Sie github.com/g-yeromin/device-cleanup/releases/latest im Browser."
 }

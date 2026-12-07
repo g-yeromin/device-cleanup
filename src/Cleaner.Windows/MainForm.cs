@@ -102,6 +102,13 @@ internal sealed partial class MainForm : Form
             SaveScanReport();
         };
         _scan.Click += async (_, _) => await ScanAsync();
+        _updates.Click += async (_, _) => await CheckUpdatesAsync();
+        FormClosed += (_, _) =>
+        {
+            _updateCancellation.Cancel();
+            _updateChecker.Dispose();
+            _updateCancellation.Dispose();
+        };
         _remove.Click += async (_, _) => await RemoveAsync();
         _markVisible.Click += (_, _) =>
         {
@@ -330,13 +337,14 @@ internal sealed partial class MainForm : Form
 
     private void UpdateActions()
     {
-        _scan.Enabled = !_busy;
+        _scan.Enabled = !_busy && !_checkingUpdates;
+        _updates.Enabled = !_busy && !_checkingUpdates;
         _search.Enabled = !_busy;
         _showSkipped.Enabled = !_busy;
         _includeOther.Enabled = !_busy;
         _languageSelector.Enabled = !_busy;
         _grid.Enabled = !_busy;
-        _remove.Enabled = !_busy && _selected.Count > 0;
+        _remove.Enabled = !_busy && !_checkingUpdates && _selected.Count > 0;
         _markVisible.Enabled = !_busy && _grid.Rows.Cast<DataGridViewRow>().Any(r => r.Tag is DeviceAssessment { Eligibility.Allowed: true });
         _clear.Enabled = !_busy && _selected.Count > 0;
         _export.Enabled = !_busy && _assessments.Count > 0;

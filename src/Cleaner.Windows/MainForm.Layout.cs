@@ -25,8 +25,9 @@ internal sealed partial class MainForm
         root.RowStyles[4] = new(SizeType.Absolute, 4);
         root.RowStyles[5] = new(SizeType.Percent, 100);
 
-        var header = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 4, Margin = new(0, 0, 0, 12) };
+        var header = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 5, Margin = new(0, 0, 0, 12) };
         header.ColumnStyles.Add(new(SizeType.Percent, 100));
+        header.ColumnStyles.Add(new(SizeType.AutoSize));
         header.ColumnStyles.Add(new(SizeType.AutoSize));
         header.ColumnStyles.Add(new(SizeType.AutoSize));
         header.ColumnStyles.Add(new(SizeType.AutoSize));
@@ -35,8 +36,11 @@ internal sealed partial class MainForm
         header.Controls.Add(new Label { Text = AppStorage.IsPortable ? $"v{Program.DisplayVersion} · Portable" : $"v{Program.DisplayVersion}", AutoSize = true, Tag = "muted", Anchor = AnchorStyles.Right,
             Margin = new(0, 0, 20, 0) }, 1, 0);
         _themeSwitch.Anchor = AnchorStyles.Right;
-        header.Controls.Add(_languageSelector, 2, 0);
-        header.Controls.Add(_themeSwitch, 3, 0);
+        _updates.Anchor = AnchorStyles.Right;
+        ((ModernButton)_updates).Appearance = ButtonAppearance.Quiet;
+        header.Controls.Add(_updates, 2, 0);
+        header.Controls.Add(_languageSelector, 3, 0);
+        header.Controls.Add(_themeSwitch, 4, 0);
         root.Controls.Add(header, 0, 0);
 
         var toolbar = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, Margin = new(0, 0, 0, 6) };

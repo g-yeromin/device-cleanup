@@ -10,7 +10,7 @@
     <ApplicationIcon Condition="Exists('Assets/App.ico')">Assets/App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>0.4.2</Version>
+    <Version>0.5.0</Version>
     <Company>UnpluggedDeviceCleaner</Company>
     <Product>Device Cleanup</Product>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

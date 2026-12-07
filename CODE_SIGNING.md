@@ -2,13 +2,13 @@
 
 ## Current status
 
-**The maintainer reported submitting the SignPath Foundation application on
-2026-12-07. It is awaiting review. No application approval, completed SignPath
-configuration or production certificate is claimed.**
+**Releases are unsigned. No code-signing service, paid subscription or production
+certificate is configured. The project is continuing with unsigned builds.**
 
-The published v0.4.2 downloads are unsigned. The presence of this policy, an MIT
+The presence of this policy, an MIT
 license, checksums or a successful CI build does not make a file digitally signed.
-Signing integration will be enabled only after SignPath onboarding and verification.
+The MIT source license is free and does not require activation. A future signing
+integration would require separate onboarding, certificate configuration and verification.
 
 ## Responsible team
 

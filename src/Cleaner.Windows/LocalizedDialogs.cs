@@ -5,10 +5,14 @@ namespace Cleaner.Windows;
 internal static class LocalizedDialogs
 {
     internal static bool Confirm(Form owner, string message, AppPalette palette)
+        => Ask(owner, L.T("ConfirmTitle"), message, L.T("ConfirmRemove"), L.T("Cancel"), palette, danger: true);
+
+    internal static bool Ask(Form owner, string title, string message, string acceptText, string cancelText,
+        AppPalette palette, bool danger = false)
     {
         using var dialog = new Form
         {
-            Text = L.T("ConfirmTitle"), Font = owner.Font, StartPosition = FormStartPosition.CenterParent,
+            Text = title, Font = owner.Font, StartPosition = FormStartPosition.CenterParent,
             Icon = owner.Icon,
             ShowInTaskbar = false, MinimizeBox = false, MaximizeBox = false,
             BackColor = palette.Window, ForeColor = palette.Text, AutoScaleMode = AutoScaleMode.Dpi
@@ -25,8 +29,9 @@ internal static class LocalizedDialogs
             BackColor = palette.Surface, ForeColor = palette.Text, Margin = new(0, 0, 0, 16) };
         layout.Controls.Add(text, 0, 0);
         var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, BackColor = palette.Window };
-        var cancel = new ModernButton { Text = L.T("Cancel"), DialogResult = DialogResult.No, Palette = palette };
-        var remove = new ModernButton { Text = L.T("ConfirmRemove"), DialogResult = DialogResult.Yes, Palette = palette, Appearance = ButtonAppearance.Danger };
+        var cancel = new ModernButton { Text = cancelText, DialogResult = DialogResult.No, Palette = palette };
+        var remove = new ModernButton { Text = acceptText, DialogResult = DialogResult.Yes, Palette = palette,
+            Appearance = danger ? ButtonAppearance.Danger : ButtonAppearance.Accent };
         actions.Controls.AddRange([cancel, remove]);
         layout.Controls.Add(actions, 0, 1);
         dialog.Controls.Add(layout);

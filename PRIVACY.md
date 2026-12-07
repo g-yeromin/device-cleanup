@@ -6,9 +6,28 @@ advertising, telemetry, crash-report uploads or automatic update checks.
 **This program will not transfer any information to other networked systems
 unless specifically requested by the user or the person installing or operating it.**
 
-The current application contains no network client or upload feature. It reads
-Windows Plug and Play device information, displays it locally, and invokes the
-Windows PnPUtil utility only for device removals selected and confirmed by the user.
+It reads Windows Plug and Play device information, displays it locally, and invokes
+the Windows PnPUtil utility only for device removals selected and confirmed by the user.
+
+## Optional manual update check (version 0.5.0 and later)
+
+Clicking **Check for updates** sends an HTTPS request to the public GitHub API
+for this project's latest stable release:
+
+```text
+https://api.github.com/repos/g-yeromin/device-cleanup/releases/latest
+```
+
+GitHub receives the request's source IP address, the `DeviceCleanup/<version>`
+User-Agent and ordinary connection metadata. The request does not include device
+identifiers, serial numbers, scan reports, preferences, audit logs, an account
+identifier or an authorization token. Requests are not made at startup or on a schedule.
+
+If an update is available, the app offers to open the project's fixed GitHub
+release page in your browser. The app does not download or run an installer;
+downloading and installation are manual. Browser visits follow GitHub's privacy
+policy separately. Choosing not to use this button leaves update-check networking inactive.
+Versions before 0.5.0 do not contain this update-check feature.
 
 ## Information stored on your computer
 

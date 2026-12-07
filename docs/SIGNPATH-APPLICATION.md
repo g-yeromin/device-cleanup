@@ -1,10 +1,11 @@
-# SignPath Foundation application and onboarding
+# Archived SignPath Foundation application materials
 
 Application page: <https://signpath.org/apply>
 
-The maintainer reported submitting the application on **2026-12-07**. The project
-is awaiting SignPath Foundation's review; no acceptance or active signing is claimed.
-The prepared answers and build evidence below are retained for review and onboarding.
+The maintainer reported submitting the application on **2026-12-07**. This packet
+is retained as a historical reference. There is no active Foundation signing
+integration or pending signing setup; the project continues with unsigned builds
+and no paid subscription. See the [current code signing policy](../CODE_SIGNING.md).
 Keep application references, contact/account information and credentials private.
 
 ## Project information
@@ -64,13 +65,14 @@ the application, installer and portable extractor, with a verifiable connection
 between the public source repository and the distributed binaries. The current
 downloads are unsigned; signing has not yet been enabled.
 
-## Privacy answer
+## Original privacy answer (submitted build before version 0.5.0)
 
-The application has no accounts, advertising, telemetry, crash uploads, automatic
+The submitted build had no accounts, advertising, telemetry, crash uploads, automatic
 update checks or network upload functionality. Device reports, preferences and
 audit logs stay on the user's computer. Reports can include hardware serial
 numbers; users are advised to review them before sharing. GitHub/SignPath build
-and signing services do not receive device reports from the application.
+and signing services do not receive device reports from the application. Version
+0.5.0 adds an optional manual GitHub update check; see the [current privacy policy](../PRIVACY.md).
 
 ## Build and artifact provenance
 
@@ -132,7 +134,7 @@ during onboarding and are deliberately not invented in this repository.
 - Review the privacy and code signing policies and the build evidence.
 - Submit the application and retain the response/reference privately.
 
-## Next steps after submission
+## Possible future onboarding (not currently active)
 
 1. Monitor the contact email used in the form, including its spam folder, for
    confirmation, questions or a decision. No response deadline is assumed.
@@ -151,7 +153,7 @@ during onboarding and are deliberately not invented in this repository.
 6. Publish a new version after signature/timestamp and final-checksum verification.
    The existing unsigned v0.4.2 release and its file hashes stay intact.
 
-While review is pending, follow the [Windows 11 validation checklist](WINDOWS-VALIDATION.md).
+For application testing, follow the [Windows 11 validation checklist](WINDOWS-VALIDATION.md).
 If the application is declined or deferred, retain the unsigned releases and
 review the stated reason before choosing another signing route. Do not display
 SignPath acceptance or active-service attribution without approval.

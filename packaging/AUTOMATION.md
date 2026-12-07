@@ -6,7 +6,7 @@ and logs next to its executable.
 
 ## Interactive setup
 
-Run `DeviceCleanup-Setup-0.4.2-win-x64.exe`. It installs:
+Run `DeviceCleanup-Setup-0.5.0-win-x64.exe`. It installs:
 
 - `%ProgramFiles%\DeviceCleanup\DeviceCleanup.exe`;
 - `%ProgramFiles%\DeviceCleanup\Uninstall.exe`;
@@ -22,14 +22,14 @@ English, Ukrainian, French, German and Spanish NSIS interface resources.
 Run from an elevated process:
 
 ```bat
-DeviceCleanup-Setup-0.4.2-win-x64.exe /S
+DeviceCleanup-Setup-0.5.0-win-x64.exe /S
 ```
 
 The switch is case-sensitive. An optional custom directory must be the final
 argument, without surrounding quotes, as required by NSIS:
 
 ```bat
-DeviceCleanup-Setup-0.4.2-win-x64.exe /S /D=C:\Tools\DeviceCleanup
+DeviceCleanup-Setup-0.5.0-win-x64.exe /S /D=C:\Tools\DeviceCleanup
 ```
 
 Silent installation does not show the language picker or start the application.
@@ -77,7 +77,7 @@ deployment validation.
 
 ## Portable self-extractor
 
-`DeviceCleanup-Portable-0.4.2-win-x64.exe` is a self-extracting archive, not the
+`DeviceCleanup-Portable-0.5.0-win-x64.exe` is a self-extracting archive, not the
 Setup installer. It requests `asInvoker` privileges and creates
 `DeviceCleanup-Portable` alongside its own file by default (`$EXEDIR`), not in
 the current working directory. It supports `/S` and a final `/D=...` override.

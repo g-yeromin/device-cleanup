@@ -66,4 +66,5 @@ installation/UAC, visible Explorer icons, launching shortcuts, themes, languages
 DPI, preference persistence through the application UI and real device removal
 on Windows 11 remain manual tasks in the [checklist](../WINDOWS-VALIDATION.md).
 The run does not establish a successful upgrade from every earlier app version.
-SignPath approval and production signing are still pending.
+This run tested unsigned builds. For the current signing status, see the
+[code signing policy](../../CODE_SIGNING.md).
