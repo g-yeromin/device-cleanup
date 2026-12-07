@@ -5,6 +5,8 @@ namespace Cleaner.Windows;
 
 internal static class Program
 {
+    internal static string DisplayVersion => typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+
     [STAThread]
     private static void Main()
     {

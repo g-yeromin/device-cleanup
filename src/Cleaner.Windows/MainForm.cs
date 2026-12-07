@@ -41,7 +41,7 @@ internal sealed partial class MainForm : Form
     public MainForm(IDeviceBackend backend)
     {
         _backend = backend;
-        Text = AppStorage.IsPortable ? "Device Cleanup Portable · 0.4.1" : "Device Cleanup · 0.4.1";
+        Text = AppStorage.IsPortable ? $"Device Cleanup Portable · {Program.DisplayVersion}" : $"Device Cleanup · {Program.DisplayVersion}";
         Font = new Font("Segoe UI Variable Text", 9.5f);
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;

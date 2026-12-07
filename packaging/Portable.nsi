@@ -24,11 +24,11 @@ SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 BrandingText "Device Cleanup Portable"
 VIProductVersion "${APP_VERSION}.0"
-VIAddVersionKey /LANG=1033 "ProductName" "Device Cleanup Portable"
+VIAddVersionKey /LANG=1033 "ProductName" "Device Cleanup"
 VIAddVersionKey /LANG=1033 "FileDescription" "Device Cleanup Portable self-extracting archive"
 VIAddVersionKey /LANG=1033 "FileVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${APP_VERSION}"
-VIAddVersionKey /LANG=1033 "LegalCopyright" "Device Cleanup"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright (c) 2026 Georgiy Yeromin"
 !define MUI_ICON "${APP_ICON}"
 !define MUI_ABORTWARNING
 !define MUI_DIRECTORYPAGE_TEXT_TOP "$(FolderExplanation)"
@@ -122,6 +122,8 @@ Section "Extract Portable"
   ClearErrors
   File "${PORTABLE_DIR}\DeviceCleanup.exe"
   File "${PORTABLE_DIR}\README.txt"
+  File "${PORTABLE_DIR}\LICENSE.txt"
+  File "${PORTABLE_DIR}\THIRD-PARTY-NOTICES.txt"
   File "${PORTABLE_DIR}\SHA256.txt"
   ; Existing helper files may carry attributes from the previous extraction.
   IfFileExists "$INSTDIR\desktop.ini" 0 +2

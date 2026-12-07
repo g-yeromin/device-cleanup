@@ -20,6 +20,11 @@ Connected devices and manually disabled devices are excluded from removal. Nothi
 
 The downloads are unsigned. Windows may show an unknown-publisher prompt. Administrator rights are required to run the device-cleanup application; portable extraction itself does not require them.
 
+[Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md) · [MIT license](LICENSE)
+
+We are preparing an application to SignPath Foundation. No acceptance or signing
+service is active yet; the current release remains unsigned.
+
 ## How to use it
 
 1. Install **Setup**, or extract **Portable** into a writable folder.
@@ -92,3 +97,16 @@ dotnet run --project tests/Cleaner.Tests -c Release
 49 automated scenarios cover device eligibility, removal plans, state changes, logging, localization and portable/installed storage. Release packages are built on Windows through GitHub Actions. Earlier Linux builds also had payload and icon verification. The workflow can build an existing version tag and upload files to its draft release.
 
 Native Windows 11 installation, extraction, upgrades, shortcuts, folder icons, silent mode, uninstallation, themes/DPI and actual device removal still need end-to-end testing. These automated scenarios do not replace testing SetupAPI and PnPUtil on Windows.
+
+## License
+
+Device Cleanup is licensed under the [MIT license](LICENSE), copyright 2026
+Georgiy Yeromin. See [third-party notices](THIRD-PARTY-NOTICES.md) for bundled
+runtime components and packaging tools.
+
+## Code signing policy
+
+See the [code signing policy](CODE_SIGNING.md) for team roles, build provenance,
+manual approval requirements, current unsigned status and planned SignPath
+attribution. [Application preparation](docs/SIGNPATH-APPLICATION.md) records the
+public project information and remaining account/onboarding steps.

@@ -13,7 +13,7 @@
     <Version>0.4.2</Version>
     <Company>UnpluggedDeviceCleaner</Company>
     <Product>Device Cleanup</Product>
-    <Product Condition="'$(PortableBuild)' == 'true'">Device Cleanup Portable</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Description>Remove old, disconnected devices from Windows 11 Device Manager. Driver packages are kept.</Description>
   </PropertyGroup>
   <ItemGroup>

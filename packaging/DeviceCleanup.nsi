@@ -16,6 +16,12 @@ Unicode true
 !ifndef APP_ICON
   !error "Pass APP_ICON pointing to the approved application ICO."
 !endif
+!ifndef APP_LICENSE
+  !error "Pass APP_LICENSE pointing to the project MIT license."
+!endif
+!ifndef APP_NOTICES
+  !error "Pass APP_NOTICES pointing to the resolved third-party notices."
+!endif
 !ifndef APP_SIZE_KB
   !define APP_SIZE_KB 52000
 !endif
@@ -32,11 +38,11 @@ SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 BrandingText "${APP_NAME}"
 VIProductVersion "${APP_VERSION}.0"
-VIAddVersionKey /LANG=1033 "ProductName" "${APP_NAME} Setup"
+VIAddVersionKey /LANG=1033 "ProductName" "${APP_NAME}"
 VIAddVersionKey /LANG=1033 "FileDescription" "${APP_NAME} Installer"
 VIAddVersionKey /LANG=1033 "FileVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${APP_VERSION}"
-VIAddVersionKey /LANG=1033 "LegalCopyright" "Device Cleanup"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright (c) 2026 Georgiy Yeromin"
 
 !define MUI_ICON "${APP_ICON}"
 !define MUI_UNICON "${APP_ICON}"
@@ -99,6 +105,8 @@ Section "${APP_NAME}" MainSection
   SetOverwrite on
   ClearErrors
   File /oname=DeviceCleanup.exe "${APP_FILE}"
+  File /oname=LICENSE.txt "${APP_LICENSE}"
+  File /oname=THIRD-PARTY-NOTICES.txt "${APP_NOTICES}"
   IfErrors install_failed
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   IfErrors install_failed
@@ -138,6 +146,8 @@ Section "Uninstall"
   Delete "$INSTDIR\DeviceCleanup.exe"
   IfErrors uninstall_failed
 app_already_absent:
+  Delete "$INSTDIR\LICENSE.txt"
+  Delete "$INSTDIR\THIRD-PARTY-NOTICES.txt"
   Delete "$SMPROGRAMS\Device Cleanup.lnk"
   Delete "$DESKTOP\Device Cleanup.lnk"
   DeleteRegKey HKLM "${UNINSTALL_KEY}"

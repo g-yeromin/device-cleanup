@@ -8,6 +8,16 @@ on:
         required: true
         default: v0.4.2
         type: string
+      source_ref:
+        description: Optional branch/commit for an unsigned review candidate (no release upload)
+        required: false
+        default: ''
+        type: string
+      upload_to_release:
+        description: Upload to the existing draft release (requires the version tag source)
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -22,6 +32,8 @@ jobs:
     timeout-minutes: 30
     env:
       RELEASE_TAG: ${{ inputs.tag }}
+      SOURCE_REF: ${{ inputs.source_ref }}
+      UPLOAD_TO_RELEASE: ${{ inputs.upload_to_release }}
     defaults:
       run:
         shell: pwsh
@@ -31,11 +43,14 @@ jobs:
           if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') {
             throw 'Use an existing version tag such as v0.4.2.'
           }
+          if ($env:UPLOAD_TO_RELEASE -eq 'true' -and $env:SOURCE_REF) {
+            throw 'Release uploads must be built from their version tag. Use upload_to_release=false for a review candidate.'
+          }
 
       - name: Check out release source
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag }}
+          ref: ${{ inputs.source_ref || inputs.tag }}
           persist-credentials: false
 
       - name: Install .NET SDK
@@ -70,6 +85,9 @@ jobs:
             }
           [IO.File]::WriteAllLines("$release/DeviceCleanup-$version-SHA256SUMS.txt", [string[]]$hashes)
 
+      - name: Verify metadata, licenses and package checksums
+        run: ./packaging/Verify-Release.ps1
+
       - name: Save build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -81,6 +99,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload packages to draft release
+        if: ${{ inputs.upload_to_release }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

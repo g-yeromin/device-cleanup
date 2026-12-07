@@ -11,6 +11,7 @@ try {
     [xml]$projectXml = Get-Content $project
     $version = $projectXml.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
     $icon = Join-Path $PSScriptRoot 'src/Cleaner.Windows/Assets/App.ico'
+    $license = Join-Path $PSScriptRoot 'LICENSE'
     if (-not (Test-Path $icon)) { throw 'The approved Assets/App.ico is required.' }
     if (-not $SkipInstaller -and $Runtime -ne 'win-x64') {
         throw 'Setup is currently packaged for win-x64. Use -SkipInstaller for ARM64 builds.'
@@ -39,10 +40,41 @@ try {
     New-Item -ItemType Directory -Force $stage | Out-Null
     Copy-Item (Join-Path $portable 'DeviceCleanup.exe') $stage
     Copy-Item 'README.md' (Join-Path $stage 'README.txt')
+    Copy-Item $license (Join-Path $stage 'LICENSE.txt')
     Copy-Item $icon (Join-Path $stage 'DeviceCleanup.ico')
     Copy-Item 'packaging/desktop.ini' (Join-Path $stage 'desktop.ini')
     New-Item -ItemType Directory -Force (Join-Path $stage 'Data') | Out-Null
-    $fileHashes = @('DeviceCleanup.exe', 'DeviceCleanup.ico', 'desktop.ini', 'README.txt') | ForEach-Object {
+
+    # Preserve the licenses of the exact self-contained runtime packs used above.
+    $assets = Get-Content 'src/Cleaner.Windows/obj/project.assets.json' -Raw | ConvertFrom-Json
+    $downloads = @($assets.project.frameworks.PSObject.Properties | ForEach-Object { $_.Value.downloadDependencies })
+    $noticeParts = [System.Collections.Generic.List[string]]::new()
+    $noticeParts.Add((Get-Content 'THIRD-PARTY-NOTICES.md' -Raw).Trim())
+    foreach ($packName in @("Microsoft.NETCore.App.Host.$Runtime", "Microsoft.NETCore.App.Runtime.$Runtime", "Microsoft.WindowsDesktop.App.Runtime.$Runtime")) {
+        $dependency = $downloads | Where-Object { $_.name -eq $packName } | Select-Object -First 1
+        if (-not $dependency) { throw "Resolved runtime pack is missing: $packName" }
+        $versions = $dependency.version.Trim('[', ']').Split(',') | ForEach-Object { $_.Trim() }
+        if ($versions.Count -ne 2 -or $versions[0] -ne $versions[1]) { throw "Runtime pack version is not exact: $packName" }
+        $relative = Join-Path ($packName.ToLowerInvariant()) $versions[0]
+        $pack = $assets.packageFolders.PSObject.Properties.Name |
+            ForEach-Object { Join-Path $_ $relative } |
+            Where-Object { Test-Path $_ -PathType Container } | Select-Object -First 1
+        if (-not $pack) { throw "Runtime pack directory is missing: $packName" }
+        $licenseFiles = @(Get-ChildItem $pack -File | Where-Object {
+            $_.Name -match '^(LICENSE(\.TXT)?|THIRD[-_]?PARTY[-_]?NOTICES(\.TXT)?)$'
+        } | Sort-Object Name)
+        if (-not ($licenseFiles | Where-Object { $_.Name -match '^LICENSE' })) {
+            throw "Runtime license is missing: $packName"
+        }
+        foreach ($file in $licenseFiles) {
+            $noticeParts.Add("$packName $($versions[0]) / $($file.Name)")
+            $noticeParts.Add((Get-Content $file.FullName -Raw).Trim())
+        }
+    }
+    $notices = Join-Path $stage 'THIRD-PARTY-NOTICES.txt'
+    [System.IO.File]::WriteAllText($notices, ($noticeParts -join "`n`n"), [System.Text.UTF8Encoding]::new($false))
+    $portableFiles = @('DeviceCleanup.exe', 'DeviceCleanup.ico', 'desktop.ini', 'README.txt', 'LICENSE.txt', 'THIRD-PARTY-NOTICES.txt')
+    $fileHashes = $portableFiles | ForEach-Object {
         $hash = (Get-FileHash (Join-Path $stage $_) -Algorithm SHA256).Hash.ToLowerInvariant()
         "$hash  $_"
     }
@@ -57,7 +89,7 @@ try {
         $rootEntry.ExternalAttributes = 0x11 # Directory + ReadOnly: Shell customization
         $dataEntry = $archive.CreateEntry('DeviceCleanup-Portable/Data/')
         $dataEntry.ExternalAttributes = 0x10
-        foreach ($name in @('DeviceCleanup.exe', 'README.txt', 'DeviceCleanup.ico', 'desktop.ini', 'SHA256.txt')) {
+        foreach ($name in ($portableFiles + 'SHA256.txt')) {
             $entry = [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive,
                 (Join-Path $stage $name), "DeviceCleanup-Portable/$name", [System.IO.Compression.CompressionLevel]::Optimal)
             $entry.ExternalAttributes = switch ($name) {
@@ -74,7 +106,8 @@ try {
         $sizeKB = [int][Math]::Ceiling((Get-Item $appFile).Length / 1024.0)
         $prefix = if ($env:OS -eq 'Windows_NT') { '/' } else { '-' }
         $arguments = @("${prefix}V3", "${prefix}WX", "${prefix}INPUTCHARSET", 'UTF8', "${prefix}DAPP_VERSION=$version", "${prefix}DAPP_FILE=$appFile",
-            "${prefix}DOUTPUT_FILE=$output", "${prefix}DAPP_ICON=$icon", "${prefix}DAPP_SIZE_KB=$sizeKB", 'packaging/DeviceCleanup.nsi')
+            "${prefix}DOUTPUT_FILE=$output", "${prefix}DAPP_ICON=$icon", "${prefix}DAPP_SIZE_KB=$sizeKB",
+            "${prefix}DAPP_LICENSE=$license", "${prefix}DAPP_NOTICES=$notices", 'packaging/DeviceCleanup.nsi')
         & $Makensis @arguments
         if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
         $portableOutput = Join-Path $release "DeviceCleanup-Portable-$version-$Runtime.exe"

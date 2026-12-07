@@ -32,7 +32,7 @@ internal sealed partial class MainForm
         header.ColumnStyles.Add(new(SizeType.AutoSize));
         header.Controls.Add(new Label { Text = "Device Cleanup", AutoSize = true, Font = new Font("Segoe UI Variable Display", 18, FontStyle.Bold),
             Anchor = AnchorStyles.Left, Margin = new(0), Padding = new(0, 0, 0, 2) }, 0, 0);
-        header.Controls.Add(new Label { Text = AppStorage.IsPortable ? "v0.4.1 · Portable" : "v0.4.1", AutoSize = true, Tag = "muted", Anchor = AnchorStyles.Right,
+        header.Controls.Add(new Label { Text = AppStorage.IsPortable ? $"v{Program.DisplayVersion} · Portable" : $"v{Program.DisplayVersion}", AutoSize = true, Tag = "muted", Anchor = AnchorStyles.Right,
             Margin = new(0, 0, 20, 0) }, 1, 0);
         _themeSwitch.Anchor = AnchorStyles.Right;
         header.Controls.Add(_languageSelector, 2, 0);

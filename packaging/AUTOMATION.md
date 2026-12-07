@@ -43,8 +43,9 @@ platforms return 1633; explicit file/registry failures return 1603.
 "%ProgramFiles%\DeviceCleanup\Uninstall.exe" /S
 ```
 
-Only the app executable, uninstaller, both shortcuts and installer-owned registration
-are removed. The directory is removed only if it is empty. Per-user settings and
+New builds also install the MIT license and resolved runtime notices. Uninstall
+removes those files, the app executable, uninstaller, both shortcuts and installer-owned
+registration. The directory is removed only if it is empty. Per-user settings and
 audit logs are retained. The uninstaller never removes Plug and Play device
 records and never deletes unrelated files recursively.
 
