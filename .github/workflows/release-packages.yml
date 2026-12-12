@@ -58,11 +58,6 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - name: Check mouse and keyboard selection with synthetic devices
-        run: |
-          dotnet run --project tests/Cleaner.Windows.Tests -c Release -- --selection
-          if ($LASTEXITCODE -ne 0) { throw 'Windows UI selection regression checks failed.' }
-
       - name: Install NSIS
         run: |
           choco install nsis --version=3.11 --yes --no-progress --limit-output
@@ -110,6 +105,13 @@ jobs:
         run: |
           dotnet run --project tests/Cleaner.Windows.Tests -c Release
           if ($LASTEXITCODE -ne 0) { throw 'Read-only Windows integration checks failed.' }
+
+      # UI scanning creates a synthetic report in the app data directory. Run it
+      # after the installer checks, which require an initially clean profile.
+      - name: Check mouse and keyboard selection with synthetic devices
+        run: |
+          dotnet run --project tests/Cleaner.Windows.Tests -c Release -- --selection
+          if ($LASTEXITCODE -ne 0) { throw 'Windows UI selection regression checks failed.' }
 
       - name: Save installation validation report
         if: ${{ always() }}
