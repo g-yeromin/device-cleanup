@@ -24,6 +24,12 @@ GitHub runners may use Windows Server; these results cover the recorded runner O
 read-only mode and checks that connected records are excluded. It logs counts,
 not device identifiers, and never invokes the removal method.
 
+Its separate `--selection` mode opens the real WinForms window with synthetic
+devices and sends Windows mouse/keyboard messages to its table. It checks full
+checkbox-cell clicks, the painted glyph, immediate selection/action updates,
+Space, clearing, and blocked/disabled rows. No real device backend is used in this
+mode and device removal is forbidden by the fake backend.
+
 Interactive Windows 11 installation/UAC, visible folder icons, launching shortcuts,
 UI/DPI, live language/theme persistence and actual device removal still require
 the manual checks below. A same-version reinstall check is not a test of every
@@ -58,6 +64,10 @@ Completed automated results and a review-build link are recorded in the
 
 - Check English, Ukrainian, French, German and Spanish, both themes, keyboard
   navigation and the monitor's normal DPI/scaling.
+- Click both the square and the surrounding area in the checkbox cell. Each
+  click must toggle once and update the selection count immediately. Focus a
+  checkbox with the keyboard and verify Space toggles it. Device-text clicks
+  should focus the row without marking it; skipped rows must stay unselectable.
 - Scan first. Confirm that scanning changes no device records.
 - Check skip reasons, details/activity, search/filter behavior, CSV export and
   local scan reports/audit-log locations.

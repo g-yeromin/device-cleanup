@@ -28,6 +28,9 @@ internal sealed partial class MainForm : Form
         AllowUserToDeleteRows = false, AllowUserToResizeRows = false, RowHeadersVisible = false,
         BackgroundColor = Color.White, BorderStyle = BorderStyle.None,
         SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false,
+        // The themed checkbox uses the whole cell as its hit target. Disable the
+        // native edit/toggle path so one click cannot toggle it a second time.
+        EditMode = DataGridViewEditMode.EditProgrammatically,
         AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None,
         ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableWithoutHeaderText };
     private List<DeviceInfo> _candidates = [];
@@ -67,6 +70,17 @@ internal sealed partial class MainForm : Form
             if (row.Cells[0].Value is true && assessment.Eligibility.Allowed) _selected.Add(device.InstanceId);
             else _selected.Remove(device.InstanceId);
             UpdateActions();
+        };
+        _grid.CellMouseClick += (_, e) =>
+        {
+            if (e.Button == MouseButtons.Left) ToggleDeviceSelection(e.RowIndex, e.ColumnIndex);
+        };
+        _grid.KeyDown += (_, e) =>
+        {
+            if (e.KeyCode != Keys.Space || e.Modifiers != Keys.None || _grid.CurrentCell is not { ColumnIndex: 0 } cell) return;
+            e.Handled = true;
+            e.SuppressKeyPress = true;
+            ToggleDeviceSelection(cell.RowIndex, cell.ColumnIndex);
         };
         _grid.SelectionChanged += (_, _) => UpdateDetails();
         _grid.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0 && e.ColumnIndex > 0) ShowInspector(log: false); };
@@ -280,6 +294,14 @@ internal sealed partial class MainForm : Form
         finally { _populating = false; }
         UpdateActions();
         UpdateDetails();
+    }
+
+    private void ToggleDeviceSelection(int rowIndex, int columnIndex)
+    {
+        if (_busy || _populating || !_grid.Enabled || rowIndex < 0 || columnIndex != 0 || rowIndex >= _grid.Rows.Count) return;
+        var row = _grid.Rows[rowIndex];
+        if (row.Tag is not DeviceAssessment { Eligibility.Allowed: true } || row.Cells[0].ReadOnly) return;
+        row.Cells[0].Value = row.Cells[0].Value is not true;
     }
 
     private void UpdateDetails()
