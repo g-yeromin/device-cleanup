@@ -8,15 +8,15 @@ Connected devices and manually disabled devices are excluded from removal. Nothi
 
 ## Download
 
-**Windows 11 · x64 · Version 0.5.0 · No separate .NET installation required**
+**Windows 11 · x64 · Version 0.5.1 · No separate .NET installation required**
 
 | Version | Download | What it does |
 | --- | --- | --- |
-| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Setup-0.5.0-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
-| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Portable-0.5.0-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
-| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-Portable-0.5.0-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
+| **Setup** | [Download installer (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.1/DeviceCleanup-Setup-0.5.1-win-x64.exe) | Installs the app and creates desktop and Start menu shortcuts. |
+| **Portable** | [Download portable (.exe)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.1/DeviceCleanup-Portable-0.5.1-win-x64.exe) | Extracts a portable folder next to the downloaded file. No installation. |
+| Portable ZIP | [Download archive (.zip)](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.1/DeviceCleanup-Portable-0.5.1-win-x64.zip) | Extract manually, then run `DeviceCleanup.exe`. |
 
-[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.0/DeviceCleanup-0.5.0-SHA256SUMS.txt)
+[All releases](https://github.com/g-yeromin/device-cleanup/releases) · [SHA-256 checksums](https://github.com/g-yeromin/device-cleanup/releases/download/v0.5.1/DeviceCleanup-0.5.1-SHA256SUMS.txt)
 
 The downloads are unsigned. Windows may show an unknown-publisher prompt. Administrator rights are required to run the device-cleanup application; portable extraction itself does not require them.
 
@@ -31,7 +31,7 @@ or account requirement. Releases remain unsigned; no signing service is active.
 2. Launch **Device Cleanup** and accept the Windows administrator prompt.
 3. Click **Scan**. Scanning does not change any devices.
 4. Review the devices, their interfaces and status. Open **Details and activity** for the full explanation, or enable **Show skipped** to inspect excluded entries.
-5. Check the entries you want to remove, click **Remove selected**, and review the confirmation.
+5. Click anywhere in an entry's checkbox cell to select it, or focus that cell and press **Space**. Click **Remove selected** and review the confirmation. Clicking device text only changes row focus.
 
 By default, only confirmed disconnected **USB** entries can be selected. To review old **SATA, PCI or other/unknown interfaces**, enable **Allow other interfaces (manual selection)**. Those entries still require your explicit selection and the same state checks.
 
@@ -78,7 +78,7 @@ Both distributions contain a self-contained application. Portable extraction doe
 Setup supports silent installation and uninstallation:
 
 ```bat
-DeviceCleanup-Setup-0.5.0-win-x64.exe /S
+DeviceCleanup-Setup-0.5.1-win-x64.exe /S
 "%ProgramFiles%\DeviceCleanup\Uninstall.exe" /S
 ```
 
