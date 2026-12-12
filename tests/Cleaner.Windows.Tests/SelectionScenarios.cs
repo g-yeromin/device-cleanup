@@ -81,10 +81,16 @@ internal static class SelectionScenarios
         int y = bounds.Top + bounds.Height / 2;
         var hit = grid.HitTest(x, y);
         if (hit.RowIndex != row || hit.ColumnIndex != column) throw new InvalidOperationException("UI click missed the intended cell.");
+        int clicks = 0;
+        DataGridViewCellMouseEventHandler observed = (_, _) => clicks++;
+        grid.CellMouseClick += observed;
         nint location = (nint)((y << 16) | (x & 0xffff));
         SendMessage(grid.Handle, right ? 0x0204u : 0x0201u, right ? 2 : 1, location);
         SendMessage(grid.Handle, right ? 0x0205u : 0x0202u, 0, location);
+        grid.CellMouseClick -= observed;
         Application.DoEvents();
+        Console.WriteLine($"Input: row={row}, column={column}, right={right}, enabled={grid.Enabled}, cellMouseClicks={clicks}, " +
+            $"windowAtPointIsGrid={WindowFromPoint(grid.PointToScreen(new Point(x, y))) == grid.Handle}, value={grid.Rows[row].Cells[0].Value}");
     }
     private static void Space(DataGridView grid)
     {
@@ -103,6 +109,8 @@ internal static class SelectionScenarios
     }
     [DllImport("user32.dll")]
     private static extern nint SendMessage(nint window, uint message, nint wParam, nint lParam);
+    [DllImport("user32.dll")]
+    private static extern nint WindowFromPoint(Point point);
 
     private sealed class FakeBackend : IDeviceBackend
     {
