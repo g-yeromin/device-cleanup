@@ -76,6 +76,8 @@ internal static class SelectionScenarios
         .SelectMany(c => new[] { c }.Concat(Descendants(c)));
     private static void Click(DataGridView grid, int row, int column, bool glyph, bool right = false)
     {
+        for (Control? parent = grid; parent is not null; parent = parent.Parent)
+            Console.WriteLine($"Input parent: {parent.GetType().Name}; enabled={parent.Enabled}; visible={parent.Visible}");
         var bounds = grid.GetCellDisplayRectangle(column, row, true);
         int x = glyph ? bounds.Left + bounds.Width / 2 : bounds.Left + 3;
         int y = bounds.Top + bounds.Height / 2;
