@@ -114,9 +114,9 @@ Reports record the runner's actual Windows edition/build. See the
 [Windows validation checklist](docs/WINDOWS-VALIDATION.md) for automated coverage
 and remaining interactive Windows 11 checks.
 
-The [0.5.0 release report](docs/validation/0.5.0.md)
-records 59 core scenarios, 76 installer/Portable checks and six read-only native
-scan checks passing on Windows Server 2025.
+The [0.5.1 release report](docs/validation/0.5.1.md)
+records 59 core scenarios, 76 installer/Portable checks, six read-only native
+scan checks and 14 mouse/keyboard UI checks passing on Windows Server 2025.
 
 Native Windows 11 installation, extraction, upgrades, shortcuts, folder icons, silent mode, uninstallation, themes/DPI and actual device removal still need end-to-end testing. These automated scenarios do not replace testing SetupAPI and PnPUtil on Windows.
 
