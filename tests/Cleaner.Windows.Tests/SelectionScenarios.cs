@@ -12,20 +12,36 @@ internal static class SelectionScenarios
         L.SetLanguage("en");
         var backend = new FakeBackend();
         using var form = new MainForm(backend);
-        form.Show();
-        Application.DoEvents();
+        Exception? failure = null;
+        // Use the application's real message loop/synchronization context. A
+        // modeless Show/DoEvents harness can resume ScanAsync on a worker thread.
+        form.Shown += (_, _) => form.BeginInvoke((Action)(() =>
+        {
+            try { ExerciseSelection(form, backend); }
+            catch (Exception ex) { failure = ex; }
+            finally { form.Close(); }
+        }));
+        Application.Run(form);
+        if (failure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+
+    private static void ExerciseSelection(MainForm form, FakeBackend backend)
+    {
+        Check(SynchronizationContext.Current is WindowsFormsSynchronizationContext,
+            "UI checks run inside the Windows Forms message loop");
+        Control.CheckForIllegalCrossThreadCalls = true;
         var controls = Descendants(form).ToArray();
         var grid = controls.OfType<DataGridView>().Single();
         var scan = controls.OfType<Button>().Single(b => b.Text == L.T("Scan"));
         var remove = controls.OfType<Button>().Single(b => b.Text == L.T("RemoveSelected"));
         scan.PerformClick();
         var timer = Stopwatch.StartNew();
-        while (!scan.Enabled && timer.Elapsed < TimeSpan.FromSeconds(15))
+        while ((!scan.Enabled || !grid.Enabled) && timer.Elapsed < TimeSpan.FromSeconds(15))
         {
             Application.DoEvents();
             Thread.Sleep(10);
         }
-        Check(scan.Enabled && grid.Rows.Count == 2, "Synthetic scan shows the two eligible USB records");
+        Check(scan.Enabled && grid.Enabled && grid.Rows.Count == 2, "Synthetic scan shows the two eligible USB records");
         var first = grid.Rows[0];
         var second = grid.Rows[1];
 
@@ -67,8 +83,7 @@ internal static class SelectionScenarios
         Check(!Marked(eligible) && !remove.Enabled, "A disabled grid cannot change device selection");
         grid.Enabled = true;
         Check(backend.RemovalCalls == 0, "UI regression checks never invoke device removal");
-        Console.WriteLine("PASS: 13 Windows UI selection checks using synthetic devices; no real device was changed.");
-        form.Close();
+        Console.WriteLine("PASS: 14 Windows UI selection checks using synthetic devices; no real device was changed.");
     }
 
     private static bool Marked(DataGridViewRow row) => row.Cells[0].Value is true;
@@ -76,23 +91,15 @@ internal static class SelectionScenarios
         .SelectMany(c => new[] { c }.Concat(Descendants(c)));
     private static void Click(DataGridView grid, int row, int column, bool glyph, bool right = false)
     {
-        for (Control? parent = grid; parent is not null; parent = parent.Parent)
-            Console.WriteLine($"Input parent: {parent.GetType().Name}; enabled={parent.Enabled}; visible={parent.Visible}");
         var bounds = grid.GetCellDisplayRectangle(column, row, true);
         int x = glyph ? bounds.Left + bounds.Width / 2 : bounds.Left + 3;
         int y = bounds.Top + bounds.Height / 2;
         var hit = grid.HitTest(x, y);
         if (hit.RowIndex != row || hit.ColumnIndex != column) throw new InvalidOperationException("UI click missed the intended cell.");
-        int clicks = 0;
-        DataGridViewCellMouseEventHandler observed = (_, _) => clicks++;
-        grid.CellMouseClick += observed;
         nint location = (nint)((y << 16) | (x & 0xffff));
         SendMessage(grid.Handle, right ? 0x0204u : 0x0201u, right ? 2 : 1, location);
         SendMessage(grid.Handle, right ? 0x0205u : 0x0202u, 0, location);
-        grid.CellMouseClick -= observed;
         Application.DoEvents();
-        Console.WriteLine($"Input: row={row}, column={column}, right={right}, enabled={grid.Enabled}, cellMouseClicks={clicks}, " +
-            $"windowAtPointIsGrid={WindowFromPoint(grid.PointToScreen(new Point(x, y))) == grid.Handle}, value={grid.Rows[row].Cells[0].Value}");
     }
     private static void Space(DataGridView grid)
     {
@@ -111,8 +118,6 @@ internal static class SelectionScenarios
     }
     [DllImport("user32.dll")]
     private static extern nint SendMessage(nint window, uint message, nint wParam, nint lParam);
-    [DllImport("user32.dll")]
-    private static extern nint WindowFromPoint(Point point);
 
     private sealed class FakeBackend : IDeviceBackend
     {
